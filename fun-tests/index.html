@@ -155,8 +155,9 @@ function home(){const day=new Date().getDate();const sign=SIGNS[day%SIGNS.length
  <div class="panel" style="text-align:center;margin-bottom:16px"><div class="sign">${sign[1]}</div>
  <h2>今日一签：${sign[0]}</h2><p>${sign[2]}</p>
  <button class="btn" onclick="start('${T[day%T.length].id}')">📅 今日主推：${T[day%T.length].name}</button>
- <button class="btn alt" onclick="start('${T[Math.floor(Math.random()*T.length)].id}')">🎲 随机抽测</button></div>
- <div class="grid">${T.map(t=>`<div class="card" onclick="start('${t.id}')"><span class="ico">${t.ico}</span><b>${t.name}</b><p>${t.desc}</p></div>`).join("")}</div>
+ <button class="btn alt" onclick="start('${T[Math.floor(Math.random()*T.length)].id}')">🎲 随机抽测</button>
+ <button class="btn ghost" onclick="myPage()">⭐ 我的收藏与记录</button></div>
+ <div class="grid">${T.map(t=>{const fav=store.get("favs",[]).includes(t.id);return `<div class="card" onclick="start('${t.id}')"><span class="ico">${t.ico}</span><b>${t.name}</b><p>${t.desc}</p><button class="btn ghost" style="padding:6px 14px;font-size:13px" onclick="event.stopPropagation();toggleFav('${t.id}')">${fav?"⭐ 已收藏":"☆ 收藏"}</button></div>`}).join("")}</div>
  <p style="text-align:center;color:#999;margin-top:18px">结果仅供娱乐，不算命、不医疗、不金融承诺</p>`}
 let cur=null;
 function start(id){const t=T.find(x=>x.id===id);cur={t,i:0,score:[0,0,0,0]};ask()}
@@ -196,5 +197,16 @@ function unlock(type,desc){const b=$("#unlockBtn");let n=3;b.disabled=true;
 function shareText(name,type){const txt=`我测了「${name}」，结果是【${type}】！你也来测测你的吧～`;
  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>alert("分享文案已复制，发给朋友吧！"));
  else prompt("复制分享文案：",txt)}
+
+function toggleFav(id){let favs=store.get("favs",[]);favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set("favs",favs);home()}
+function myPage(){const favs=store.get("favs",[]),rec=store.get("records",[]);
+const favTests=T.filter(t=>favs.includes(t.id));
+$("#app").innerHTML=`<div class="panel"><h2 style="text-align:center">⭐ 我的收藏（${favTests.length}）</h2>
+${favTests.length?`<div class="grid">${favTests.map(t=>`<div class="card" onclick="start('${t.id}')"><span class="ico">${t.ico}</span><b>${t.name}</b><p>${t.desc}</p></div>`).join("")}</div>`:'<p style="text-align:center;color:#999">还没有收藏，去首页点 ☆ 收藏吧</p>'}
+<h2 style="text-align:center;margin-top:24px">📋 测试记录（${rec.length}）</h2>
+${rec.length?rec.map(r=>`<p style="border-bottom:1px solid #eee;padding:10px 4px">🎯 ${r.name} → <b>${r.type}</b> <span style="color:#999">${r.date}</span></p>`).join(""):'<p style="text-align:center;color:#999">还没有记录，测一个吧</p>'}
+<p style="text-align:center"><button class="btn ghost" onclick="if(confirm('清空记录？')){store.set('records',[]);myPage()}">清空记录</button>
+<button class="btn" onclick="home()">回首页</button></p></div>`}
+
 home();
 </script></body></html>
