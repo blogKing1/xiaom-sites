@@ -46,6 +46,15 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px s
 canvas#trace{display:block;margin:10px auto;background:#fff;border:3px dashed #ffb03d;border-radius:18px;touch-action:none}
 .lyric{font-size:22px;text-align:center;line-height:1.9}
 .lyric .on{color:#ff5f8f;font-weight:900;font-size:26px}
+.scene{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.float{animation:floaty 3s ease-in-out infinite;transform-origin:center}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.spinSlow{animation:spin 14s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px}
+.friend{background:#fff;border-radius:18px;padding:12px 4px;text-align:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.friend span{font-size:42px;display:block;animation:bounce 2s ease-in-out infinite}
+.friend b{font-size:14px}
 </style></head><body>
 <header><div class="cloud" style="top:8px">☁️</div><div class="cloud" style="top:44px;animation-delay:-7s">☁️</div>
 <h1 id="title"></h1><p class="sub">识字 · 拼音 · 英语 · 数学　224关快乐闯关</p>
@@ -84,8 +93,29 @@ function lessonItems(sub,idx){
  if(sub==="py")return [0,1,2,3].map(i=>PINYIN[(idx*4+i)%PINYIN.length]);
  if(sub==="en")return [0,1,2].map(i=>WORDS[(idx*3+i)%WORDS.length]);
  return null}
+
+const SCENE=`<svg class="scene" viewBox="0 0 800 300" role="img" aria-label="四岛乐园">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#fff3c4"/></linearGradient></defs>
+<rect width="800" height="300" fill="url(#sky)"/>
+<circle cx="710" cy="52" r="34" fill="#ffd93d"/><g class="spinSlow" stroke="#ffb03d" stroke-width="5" stroke-linecap="round"><path d="M710 2v14M710 88v14M660 52h14M746 52h14M675 17l10 10M735 77l10 10M745 17l-10 10M685 77l-10 10"/></g>
+<g fill="#fff" opacity=".92"><ellipse cx="120" cy="48" rx="52" ry="20"/><ellipse cx="160" cy="40" rx="38" ry="18"/><ellipse cx="430" cy="36" rx="46" ry="17"/></g>
+<path d="M0 238 Q120 190 260 232 T540 226 T800 240 V300 H0Z" fill="#8ee08a"/>
+<path d="M0 268 Q200 232 420 262 T800 266 V300 H0Z" fill="#5ecf6e"/>
+<!-- 汉字森林树屋 -->
+<g class="float"><rect x="78" y="150" width="18" height="72" rx="8" fill="#9a6238"/><circle cx="87" cy="128" r="54" fill="#2ecc71"/><circle cx="48" cy="150" r="34" fill="#27ae60"/><circle cx="128" cy="150" r="34" fill="#58d68d"/><rect x="62" y="126" width="52" height="42" rx="8" fill="#c98a4b"/><path d="M54 128 L88 98 L122 128Z" fill="#ff5f8f"/><rect x="80" y="140" width="16" height="28" rx="7" fill="#7a4a21"/><text x="88" y="90" font-size="30" text-anchor="middle">🌳</text></g>
+<!-- 彩虹桥小火车 -->
+<g><path d="M215 222 A95 95 0 0 1 405 222" fill="none" stroke="#ff5f8f" stroke-width="13"/><path d="M232 222 A78 78 0 0 1 388 222" fill="none" stroke="#ffb03d" stroke-width="12"/><path d="M249 222 A61 61 0 0 1 371 222" fill="none" stroke="#35b6ff" stroke-width="11"/><rect x="286" y="196" width="54" height="30" rx="9" fill="#ff5f8f"/><rect x="296" y="178" width="30" height="24" rx="7" fill="#7a5cff"/><circle cx="300" cy="232" r="10" fill="#333"/><circle cx="328" cy="232" r="10" fill="#333"/><text x="313" y="164" font-size="28" text-anchor="middle">🌈</text></g>
+<!-- 英语城堡 -->
+<g class="float"><rect x="478" y="132" width="104" height="96" rx="10" fill="#cdb4ff"/><rect x="458" y="104" width="38" height="124" rx="8" fill="#a78bfa"/><rect x="564" y="104" width="38" height="124" rx="8" fill="#a78bfa"/><path d="M452 108 L477 66 L502 108Z" fill="#ff5f8f"/><path d="M558 108 L583 66 L608 108Z" fill="#35b6ff"/><path d="M500 136 L530 92 L560 136Z" fill="#ffb03d"/><rect x="516" y="182" width="28" height="46" rx="13" fill="#6b4fa1"/><circle cx="477" cy="140" r="10" fill="#fff3c4"/><circle cx="583" cy="140" r="10" fill="#fff3c4"/><text x="530" y="82" font-size="28" text-anchor="middle">🏰</text></g>
+<!-- 数字山摩天轮 -->
+<g><path d="M640 238 L705 140 L772 238Z" fill="#ffb03d"/><path d="M682 176 L705 140 L728 176 Q705 162 682 176Z" fill="#fff"/><g class="spinSlow"><circle cx="705" cy="150" r="44" fill="none" stroke="#ff5f8f" stroke-width="6"/><path d="M705 106v88M661 150h88M674 119l62 62M736 119l-62 62" stroke="#7a5cff" stroke-width="4"/><circle cx="705" cy="106" r="10" fill="#35b6ff"/><circle cx="749" cy="150" r="10" fill="#2ecc71"/><circle cx="705" cy="194" r="10" fill="#ffd93d"/><circle cx="661" cy="150" r="10" fill="#ff9a3d"/></g><text x="705" y="262" font-size="26" text-anchor="middle">🎡</text></g>
+<g font-size="24"><text x="170" y="120">🦋</text><text x="430" y="96">🐦</text><text x="630" y="70">☁️</text></g>
+</svg>`;
+const FRIENDS=[["🦊","狐狸小聪","汉字森林老师"],["🐰","小兔跳跳","拼音彩虹桥老师"],["🦉","猫头鹰博士","英语城堡老师"],["🐼","熊猫团团","数字山老师"],["🐘","大象朵朵","爱讲故事"],["🐵","小猴皮皮","爱玩游戏"],["🐱","小猫咪咪","爱唱儿歌"],["🐶","小狗旺旺","爱交朋友"]];
+function friendSay(i){const f=FRIENDS[i];speak(`我是${f[1]}，${f[2]}`);burst(14);alert(`${f[0]} ${f[1]}\n${f[2]}，一起玩吧！`)}
+
 function home(){
- $("#app").innerHTML=`<div class="grid">${Object.entries(SUBJECTS).map(([k,s])=>{
+ $("#app").innerHTML=SCENE+`<div class="grid" style="margin-top:14px">${Object.entries(SUBJECTS).map(([k,s])=>{
   const d=Object.keys(done).filter(x=>x.startsWith(k)).length;
   return `<div class="card" onclick="subject('${k}')" style="border-color:${s.color}33"><span class="ico">${s.ico}</span><b>${s.name}</b><p>${s.tname} ${s.teacher} · ${s.count}关 · 已完成${d}关</p><div class="progress"><i style="width:${d/s.count*100}%"></i></div></div>`}).join("")}
  </div>
@@ -93,7 +123,10 @@ function home(){
  <div class="bubble">小朋友好！今天想去哪座岛玩呀？完成关卡得星星哦！</div>
  <button class="btn" onclick="daily()">📅 今日任务</button>
  <button class="btn alt" onclick="review()">🔁 复习错题（${mistakes.length}）</button>
- <button class="btn ghost" onclick="challenge()">🏆 每日挑战</button></div>`;save()}
+ <button class="btn ghost" onclick="challenge()">🏆 每日挑战</button>
+ <button class="btn alt" onclick="assess()">📊 能力测评</button></div>
+ <div class="panel" style="margin-top:16px"><h2 style="text-align:center">👫 8位朋友</h2>
+ <div class="friends">${FRIENDS.map((f,i)=>`<div class="friend" onclick="friendSay(${i})"><span style="animation-delay:${i*.18}s">${f[0]}</span><b>${f[1]}</b></div>`).join("")}</div></div>`;save()}
 function daily(){const keys=Object.keys(SUBJECTS);const k=keys[new Date().getDate()%4];subject(k)}
 function subject(k){const s=SUBJECTS[k];
  $("#app").innerHTML=`<div class="panel"><div class="teacher">${s.teacher}</div><h2 style="text-align:center">${s.ico} ${s.name}（${s.count}关）</h2>
@@ -181,6 +214,10 @@ const SONGS=[["小星星歌","一闪一闪亮晶晶","满天都是小星星","�
 ["小燕子","小燕子穿花衣","年年春天来这里","我问燕子你为啥来","燕子说这里的春天最美丽"],
 ["一分钱","我在马路边","捡到一分钱","把它交到警察叔叔手里边"],
 ["生日快乐","祝你生日快乐","祝你生日快乐","祝你幸福健康","祝你生日快乐"]];
+
+(function(){const themes=[["小猫咪","🐱","喵喵喵"],["小狗旺旺","🐶","汪汪汪"],["小鸭子","🦆","嘎嘎嘎"],["小青蛙","🐸","呱呱呱"],["小蜜蜂","🐝","嗡嗡嗡"],["小蝴蝶","🦋","飞呀飞"],["小鱼儿","🐟","游呀游"],["小鸟儿","🐦","叽叽喳"],["大象朵朵","🐘","走路稳"],["小猴皮皮","🐵","爬树高"],["太阳公公","☀️","笑眯眯"],["月亮姐姐","🌙","弯弯笑"],["小雨点","🌧️","滴答滴"],["小雪花","❄️","飘呀飘"],["小花儿","🌸","开得美"],["小树苗","🌱","长得高"],["小汽车","🚗","嘀嘀嘀"],["小火车","🚂","呜呜呜"],["小飞机","✈️","飞蓝天"],["小轮船","⛵","过大海"],["刷牙歌","🪥","刷刷刷"],["洗手歌","🧼","洗干净"],["吃饭歌","🍚","香喷喷"],["睡觉歌","😴","梦甜甜"]];
+themes.forEach(([name,ico,sound])=>SONGS.push([name+"之歌",`${ico} ${name}真可爱`,`${sound} ${sound}`,`一起唱歌一起跳`,`快乐长大身体棒`]));})();
+
 function songs(){$("#app").innerHTML=`<div class="panel"><h2 style="text-align:center">🎵 儿歌乐园（${SONGS.length}首）</h2>
  <div class="grid">${SONGS.map((s,i)=>`<div class="card" onclick="sing(${i})"><span class="ico">🎤</span><b>${s[0]}</b></div>`).join("")}</div></div>`}
 let singTimer=null;
@@ -200,6 +237,13 @@ const BOOKS=[["小狐狸找星星","🦊","夜里小狐狸抬头，看见一颗�
 ["小猴摘桃子","🐵","小猴爬上桃树。","摘下最大的桃子给奶奶。","奶奶笑得合不拢嘴。"],
 ["雪人朋友","⛄","冬天到了，孩子们堆雪人。","给雪人围上红围巾。","雪人好像在微笑。"],
 ["小船去旅行","⛵","小船离开港口。","看见大海和海鸥。","晚上回到温暖的家。"]];
+
+(function(){const heroes=[["小狐狸","🦊"],["小兔","🐰"],["熊猫","🐼"],["猫头鹰","🦉"],["大象","🐘"],["小猴","🐵"],["小猫","🐱"],["小狗","🐶"],["小鸭","🦆"],["小鸟","🐦"],["小鱼","🐟"],["小熊","🐻"],["小鹿","🦌"]];
+const places=[["森林","🌲"],["海边","🌊"],["山顶","⛰️"],["花园","🌸"],["太空","🚀"],["雪地","❄️"],["河边","🏞️"],["城堡","🏰"],["农场","🌾"],["彩虹下","🌈"],["月亮上","🌙"],["图书馆","📚"],["果园","🍎"]];
+const lessons=["分享让快乐变多","勇敢尝试就会进步","朋友互相帮助","耐心等待会有收获","诚实最可贵","爱护大自然","早睡早起身体棒","认真观察发现美","不怕困难向前走","感谢帮助你的人","自己的事自己做","好奇心是宝藏","团结力量大"];
+for(let i=0;i<26;i++){const h=heroes[i%heroes.length],pl=places[i%places.length],le=lessons[i%lessons.length];
+BOOKS.push([`${h[0]}去${pl[0]}`,h[1],`${h[0]}来到${pl[0]} ${pl[1]}，看见了新奇的风景。`,`它遇到了小困难，可是没有放弃，一步一步想办法。`,`最后${h[0]}成功啦，明白了：${le}。`])}})();
+
 function books(){$("#app").innerHTML=`<div class="panel"><h2 style="text-align:center">📖 绘本屋（${BOOKS.length}本）</h2>
  <div class="grid">${BOOKS.map((b,i)=>`<div class="card" onclick="readBook(${i},0)"><span class="ico">${b[1]}</span><b>${b[0]}</b></div>`).join("")}</div></div>`}
 function readBook(i,p){const b=BOOKS[i];const pages=b.slice(2);
@@ -213,6 +257,10 @@ function games(){$("#app").innerHTML=`<div class="panel"><h2 style="text-align:c
  <div class="card" onclick="countGame()"><span class="ico">🍎</span><b>数数挑战</b></div>
  <div class="card" onclick="listenChar()"><span class="ico">👂</span><b>听音找字</b></div>
  <div class="card" onclick="spellGame()"><span class="ico">🔤</span><b>英语拼单词</b></div>
+ <div class="card" onclick="blendGame()"><span class="ico">🧩</span><b>拼音拼读机</b></div>
+ <div class="card" onclick="pairGame()"><span class="ico">🀄</span><b>汉字配对</b></div>
+ <div class="card" onclick="listenPic()"><span class="ico">🖼️</span><b>英语听选图</b></div>
+ <div class="card" onclick="queueGame()"><span class="ico">🔢</span><b>数字排排队</b></div>
  </div></div>`}
 function memory(){const em=shuffle(["🍎","🍌","🐱","🐶","⭐","🌸","🍎","🍌","🐱","🐶","⭐","🌸"]);let open=[],matched=0;
  $("#app").innerHTML=`<div class="panel"><h2 style="text-align:center">🃏 记忆翻牌</h2><div class="lessons" style="grid-template-columns:repeat(4,1fr)">
@@ -240,6 +288,61 @@ function spellGame(){const w=WORDS[Math.floor(Math.random()*30)];const letters=s
 function spellPick(l,word,el){window._sp+=l;el.disabled=true;el.style.opacity=.3;$("#spelled").textContent=window._sp;
  if(window._sp===word){burst(24);stars+=2;save();speak(word,"en-US");setTimeout(spellGame,1200)}
  else if(!word.startsWith(window._sp)){speak("再想一想");setTimeout(spellGame,900)}}
+
+function blendGame(){const pairs=[["b","a","ba"],["m","a","ma"],["p","a","pa"],["d","a","da"],["t","a","ta"],["n","a","na"],["l","a","la"],["g","e","ge"],["h","e","he"],["j","i","ji"],["q","i","qi"],["x","i","xi"]];
+const p=pairs[Math.floor(Math.random()*pairs.length)];const opts=shuffle([p[2],...shuffle(pairs.filter(x=>x[2]!==p[2])).slice(0,3).map(x=>x[2])]);
+$("#app").innerHTML=`<div class="panel" style="text-align:center"><div class="teacher">🐰</div><h2>🧩 拼音拼读机</h2>
+<div class="big" style="font-size:64px">${p[0]} + ${p[1]} = ?</div>
+<div class="opts">${opts.map(o=>`<button class="opt" onclick="if('${o}'==='${p[2]}'){this.classList.add('ok');burst(16);stars++;save();speak('${p[2]}');setTimeout(blendGame,1000)}else this.classList.add('bad')">${o}</button>`).join("")}</div>
+<p><button class="btn ghost" onclick="games()">回游戏</button></p></div>`;speak(p[0]+"，"+p[1])}
+function pairGame(){const a=shuffle([...CHARS]).slice(0,4);const cards=shuffle(a.flatMap(c=>[c,c]));window._pair={open:[],done:0};
+$("#app").innerHTML=`<div class="panel"><h2 style="text-align:center">🀄 汉字配对</h2><div class="lessons" style="grid-template-columns:repeat(4,1fr)">
+${cards.map((c,i)=>`<div class="lesson" id="pr${i}" data-c="${c}" style="font-size:36px;padding:20px 0" onclick="pairFlip(${i})">❓</div>`).join("")}</div>
+<p style="text-align:center"><button class="btn ghost" onclick="games()">回游戏</button></p></div>`}
+function pairFlip(i){const el=$("#pr"+i),st=window._pair;if(el.textContent!=="❓"||st.open.length>=2)return;
+el.textContent=el.dataset.c;speak(el.dataset.c);st.open.push(i);
+if(st.open.length===2){const[a,b]=st.open;
+if($("#pr"+a).dataset.c===$("#pr"+b).dataset.c){st.done++;burst(10);st.open=[];
+if(st.done===4){stars+=3;save();burst(36);setTimeout(()=>alert("🎉 全部配对！+3星星"),400)}}
+else setTimeout(()=>{$("#pr"+a).textContent="❓";$("#pr"+b).textContent="❓";st.open=[]},800)}}
+function listenPic(){const w=WORDS[Math.floor(Math.random()*WORDS.length)];
+const opts=shuffle([w,...shuffle(WORDS.filter(x=>x[0]!==w[0])).slice(0,3)]);
+$("#app").innerHTML=`<div class="panel"><div class="teacher">🦉</div><div class="bubble">听英语，点出正确的图片</div>
+<p style="text-align:center"><button class="btn alt" onclick="speak('${w[0]}','en-US')">🔊 ${w[0]}</button></p>
+<div class="opts">${opts.map(o=>`<button class="opt" style="font-size:52px" onclick="if('${o[0]}'==='${w[0]}'){this.classList.add('ok');burst(16);stars++;save();setTimeout(listenPic,1000)}else this.classList.add('bad')">${o[1]}</button>`).join("")}</div>
+<p style="text-align:center"><button class="btn ghost" onclick="games()">回游戏</button></p></div>`;speak(w[0],"en-US")}
+function queueGame(){const start=1+Math.floor(Math.random()*15);window._queue={next:start,end:start+5};
+const nums=shuffle([0,1,2,3,4,5].map(i=>start+i));
+$("#app").innerHTML=`<div class="panel"><div class="teacher">🐼</div><h2 style="text-align:center">🔢 数字排排队</h2>
+<div class="bubble">从小到大依次点：先点 ${start}</div>
+<div class="opts" style="grid-template-columns:repeat(3,1fr)">${nums.map(n=>`<button class="opt" id="qn${n}" onclick="queuePick(${n})">${n}</button>`).join("")}</div>
+<p style="text-align:center"><button class="btn ghost" onclick="games()">回游戏</button></p></div>`}
+function queuePick(n){const st=window._queue,el=$("#qn"+n);
+if(n===st.next){el.classList.add("ok");burst(8);speak(String(n));
+if(n===st.end){stars+=3;save();burst(36);setTimeout(()=>alert("🎉 排队成功！+3星星"),400)}else st.next++}
+else{el.classList.add("bad");speak("先点 "+st.next)}}
+function assess(){window._assess={i:0,score:{zi:0,py:0,en:0,ma:0}};assessAsk()}
+function assessAsk(){const st=window._assess,keys=["zi","py","en","ma"];
+if(st.i>=12){assessResult();return}
+const k=keys[st.i%4],s=SUBJECTS[k];let prompt,ans,opts;
+if(k==="zi"){const a=[...CHARS];ans=a[Math.floor(Math.random()*a.length)];prompt=`哪个是「${ans}」？`;opts=shuffle([ans,...shuffle(a.filter(c=>c!==ans)).slice(0,3)])}
+else if(k==="py"){ans=PINYIN[Math.floor(Math.random()*PINYIN.length)];prompt="听一听选拼音";opts=shuffle([ans,...shuffle(PINYIN.filter(c=>c!==ans)).slice(0,3)]);setTimeout(()=>speak(ans),300)}
+else if(k==="en"){const w=WORDS[Math.floor(Math.random()*WORDS.length)];ans=w[0];prompt=`${w[1]} 英语怎么说？`;opts=shuffle([ans,...shuffle(WORDS.filter(x=>x[0]!==ans)).slice(0,3).map(x=>x[0])])}
+else{const a=2+Math.floor(Math.random()*8),b=1+Math.floor(Math.random()*8);ans=String(a+b);prompt=`${a} + ${b} = ?`;opts=shuffle([ans,String(+ans+1),String(Math.max(0,+ans-1)),String(+ans+2)])}
+$("#app").innerHTML=`<div class="panel"><div class="teacher">${s.teacher}</div>
+<h2 style="text-align:center">📊 能力测评 ${st.i+1}/12 · ${s.name}</h2>
+<div class="progress"><i style="width:${st.i/12*100}%"></i></div>
+<div class="bubble">${prompt}</div>
+<div class="opts">${opts.map(o=>`<button class="opt" onclick="assessPick('${k}','${o}','${ans}')">${o}</button>`).join("")}</div></div>`}
+function assessPick(k,o,ans){const st=window._assess;if(o===ans){st.score[k]++;burst(8)}st.i++;assessAsk()}
+function assessResult(){const sc=window._assess.score;burst(36);speak("测评完成");
+const level=v=>v>=3?"🌟 优秀":v===2?"👍 良好":v===1?"🌱 进步中":"💪 多练习";
+$("#app").innerHTML=`<div class="panel"><h2 style="text-align:center">📊 能力测评报告</h2>
+<table><tr><th>科目</th><th>得分</th><th>等级</th></tr>
+${Object.entries(SUBJECTS).map(([k,s])=>`<tr><td>${s.ico} ${s.name}</td><td>${sc[k]}/3</td><td>${level(sc[k])}</td></tr>`).join("")}</table>
+<p style="color:#777">建议：得分低的科目每天多玩2关，配合儿歌绘本效果更好。</p>
+<p style="text-align:center"><button class="btn" onclick="home()">回首页</button></p></div>`}
+
 function parentPage(){const rows=Object.entries(SUBJECTS).map(([k,s])=>{
  const d=Object.keys(done).filter(x=>x.startsWith(k)).length;
  return `<tr><td>${s.ico} ${s.name}</td><td>${d}/${s.count}关</td><td><div class="progress"><i style="width:${d/s.count*100}%"></i></div></td></tr>`}).join("");
