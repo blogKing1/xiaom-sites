@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>趣味测试合集</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(180deg,#fff3e0,#ffe4f1 60%,#e3f2ff);color:#333;min-height:100vh}
+header{text-align:center;padding:22px 16px 4px}
+h1{margin:0;font-size:30px}.sub{color:#777}
+main{max-width:820px;margin:0 auto;padding:14px 14px 110px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:18px 12px;text-align:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.09);transition:transform .15s}
+.card:active{transform:scale(.96)}.card .ico{font-size:46px;display:block;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.card b{font-size:18px}.card p{color:#888;font-size:13px;margin:6px 0 0}
+.panel{background:rgba(255,255,255,.96);border-radius:24px;padding:22px;box-shadow:0 10px 26px rgba(0,0,0,.10);animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#ff9a3d,#ff5f8f);color:#fff;cursor:pointer;margin:6px;box-shadow:0 6px 16px rgba(255,95,143,.35)}
+.btn.alt{background:linear-gradient(135deg,#35b6ff,#7a5cff)}.btn.ghost{background:#fff;color:#333;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.progress{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin:14px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffb03d,#ff5f8f);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;font-size:17px;padding:16px 18px;margin:10px 0;border-radius:16px;border:2px solid #eee;background:#fff;cursor:pointer;font-weight:700;animation:pop .25s ease both}
+.opt:active{border-color:#ff5f8f;background:#fff0f6}
+.result{text-align:center}.score{font-size:64px;font-weight:900;color:#ff5f8f}
+.badge{display:inline-block;background:#fff3d6;border:2px dashed #ffb03d;border-radius:999px;padding:8px 20px;font-weight:900;font-size:20px}
+.banner{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:#fff;border:2px dashed #ccc;border-radius:14px;text-align:center;color:#999;padding:12px;font-size:13px;z-index:9}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pill{background:#fff;border-radius:999px;padding:7px 15px;box-shadow:0 4px 12px rgba(0,0,0,.08);font-weight:700;font-size:14px}
+.sign{font-size:80px;text-align:center;animation:bob 2s ease-in-out infinite}
+input{width:100%;padding:13px;border-radius:14px;border:2px solid #eee;font-size:16px;margin:8px 0}
+.particle{position:fixed;pointer-events:none;font-size:24px;z-index:99;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+</style></head><body>
+<header><h1>🎯 趣味测试合集</h1><p class="sub">12个原创测试 · 每日一签 · 测完分享给朋友</p>
+<div class="bar"><span class="pill">📅 每日一签</span><span class="pill">🔥 热门测试</span><span class="pill">仅供娱乐</span></div></header>
+<main id="app"></main>
+<div class="banner">广告位（Banner）· 流量主开通后替换为正式广告</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("fun_"+k))??d}catch(e){return d}},set(k,v){localStorage.setItem("fun_"+k,JSON.stringify(v))}};
+function burst(){["⭐","❤️","🎉","✨"].forEach((e,i)=>{for(let j=0;j<5;j++){const p=document.createElement("div");p.className="particle";p.textContent=e;p.style.left="50%";p.style.top="42%";p.style.setProperty("--x",(Math.random()*340-170)+"px");p.style.setProperty("--y",(Math.random()*-300-40)+"px");document.body.appendChild(p);setTimeout(()=>p.remove(),1050)}})}
+/* 每测试8题，每题4选项对应4种结果类型 */
+const T=[
+{id:"life",ico:"🚀",name:"人生逆袭选择",desc:"开局被辞退，你怎么翻盘",types:[["逆袭王者","果断敢拼，越挫越勇，机会来了从不手软。"],["稳扎稳打派","步步为营，靠积累翻身，慢就是快。"],["人脉高手","贵人运旺，朋友遍天下，靠圈子破局。"],["佛系躺赢家","心态超好，顺其自然反而常有惊喜。"]],
+q:[["被辞退当天你会？",["立刻投简历面试","先算清存款做计划","找朋友打听机会","先睡个好觉再说"]],
+["手里只剩一万块？",["全部投入新项目","留一半应急","请人吃饭拓圈子","该吃吃该喝喝"]],
+["朋友拉你合伙创业？",["干！机会不等人","先看数据和合同","看团队靠不靠谱","婉拒，怕麻烦"]],
+["遇到贵人指点？",["马上照做","记下来慢慢验证","多请教几次","听听就好"]],
+["失败了一次？",["换个赛道再冲","复盘问题再出发","找人帮忙分析","放下，去旅行"]],
+["赚到第一桶金？",["继续扩大投入","存起来做储备","分给帮过你的人","奖励自己一顿大餐"]],
+["别人质疑你？",["用结果打脸","默默努力不解释","一笑而过","根本不在意"]],
+["十年后你想成为？",["行业大佬","小富即安","圈子中心人物","自由自在的人"]]]},
+{id:"person",ico:"🎭",name:"隐藏性格",desc:"你内心真正的底色",types:[["太阳型","热情外向，走到哪都是气氛组组长。"],["月亮型","温柔细腻，内心世界丰富而安静。"],["星星型","独立有想法，不随大流，自带光芒。"],["云朵型","随和好相处，适应力超强。"]],
+q:[["周末你更想？",["约朋友聚会","在家看书听歌","去探索新地方","随朋友安排"]],
+["朋友说你？",["开心果","贴心人","有个性","好脾气"]],
+["遇到烦心事？",["说出来就好","自己消化","写下来分析","睡一觉就忘"]],
+["选一种颜色？",["红色","蓝色","紫色","白色"]],
+["理想的旅行？",["热闹的城市","安静的小镇","没人去过的地方","去哪都行"]],
+["工作风格？",["冲在前面","细致周到","创意担当","配合默契"]],
+["最怕什么？",["无聊","被误解","被束缚","起冲突"]],
+["你的座右铭？",["快乐最重要","温柔有力量","做自己","随遇而安"]]]},
+{id:"money",ico:"💰",name:"财富敏感度",desc:"你和钱的缘分有多深",types:[["天生财手","对机会嗅觉敏锐，钱容易被你吸引。"],["守财高手","精打细算，积少成多，越存越有。"],["贵人带财","人缘就是财源，合作运特别好。"],["大器晚成","前期积累，后期爆发，别急。"]],
+q:[["看到打折信息？",["判断值不值再买","囤日用品","分享给朋友","无感"]],
+["发了奖金？",["投资自己或项目","存定期","请朋友吃饭","先放着"]],
+["朋友借钱？",["看用途再决定","小额可以","基本会借","看心情"]],
+["记账习惯？",["每月复盘","每笔都记","大概有数","从不记账"]],
+["选副业？",["做自媒体带货","做稳定兼职","和朋友合伙","还没想过"]],
+["买大件前？",["比价三家","等促销","问朋友意见","喜欢就买"]],
+["对风险的态度？",["敢拼敢试","稳健为主","跟靠谱的人","回避风险"]],
+["理想收入方式？",["创业分红","工资+理财","合作分成","够花就行"]]]},
+{id:"love",ico:"💘",name:"恋爱模式",desc:"你在爱情里是什么样",types:[["热烈直球派","喜欢就说，爱得坦荡热烈。"],["温柔守护派","细水长流，默默付出最动人。"],["浪漫仪式派","惊喜不断，节日从不缺席。"],["独立清醒派","爱人也爱自己，边界感满分。"]],
+q:[["心动时会？",["主动搭话","默默关注","制造偶遇","先观察"]],
+["约会偏好？",["热闹好玩的地方","安静散步聊天","精心策划的惊喜","各自喜欢的都行"]],
+["吵架了？",["当场说开","冷静后再谈","撒娇化解","需要独处空间"]],
+["送礼物选？",["对方想要的","实用的","有纪念意义的","体验类礼物"]],
+["消息回复？",["秒回","看到就回","发语音表情包","忙完再回"]],
+["最看重对方？",["真诚直接","体贴可靠","浪漫有趣","三观契合"]],
+["纪念日？",["大吃一顿","简单陪伴","精心准备","记住就好"]],
+["爱情观？",["爱要热烈","陪伴最长情","仪式感是爱","先爱自己"]]]},
+{id:"work",ico:"💼",name:"职场生存力",desc:"你的职场段位",types:[["冲锋队长","执行力爆表，难题面前第一个上。"],["靠谱中坚","交给你就放心，团队定海神针。"],["智囊军师","脑子转得快，方案总有新意。"],["人气王","沟通无敌，跨部门都吃得开。"]],
+q:[["接到难任务？",["立刻开干","拆解步骤推进","想巧妙办法","拉人一起做"]],
+["开会时你？",["主动发言","认真记录","提出新角度","调节气氛"]],
+["同事求助？",["帮到底","教他方法","给思路","有空就帮"]],
+["被领导批评？",["马上改","反思原因","分析对错","一笑带过"]],
+["加班态度？",["干完再走","提高效率少加班","想办法自动化","陪大家一起"]],
+["晋升靠什么？",["业绩","口碑","创新","人缘"]],
+["新项目来了？",["抢着负责","稳步接手","出方案","组队推进"]],
+["职场座右铭？",["干就完了","靠谱最重要","办法总比困难多","开心工作"]]]},
+{id:"luck",ico:"🔮",name:"今日运势签",desc:"抽一签看看今天",types:[["上上签","诸事顺遂，适合行动，好运连连。"],["上签","稳中有喜，贵人相助。"],["中签","平平淡淡也是福，宜守不宜攻。"],["转运签","先难后易，傍晚有惊喜。"]],
+q:[["选一个数字？",["7","3","5","9"]],
+["选一种天气？",["晴天","多云","微风","雨后彩虹"]],
+["选一个方向？",["东","南","西","北"]],
+["选一朵花？",["向日葵","玫瑰","百合","梅花"]],
+["选一种动物？",["龙","凤凰","麒麟","锦鲤"]],
+["选一杯饮品？",["咖啡","奶茶","清茶","果汁"]],
+["选一个时辰？",["清晨","正午","黄昏","夜晚"]],
+["心里默念愿望后选？",["实现","接近","等待","惊喜"]]]},
+{id:"friend",ico:"🤝",name:"朋友默契度",desc:"你是什么类型的朋友",types:[["义气担当","朋友有难第一个到，靠谱本谱。"],["快乐源泉","有你在就不会冷场。"],["知心树洞","最会倾听，秘密放你这最安全。"],["行动派伙伴","说走就走，旅行搭子首选。"]],
+q:[["朋友失恋了？",["陪他喝酒散心","逗他开心","听他倾诉","带他去旅行"]],
+["聚会时你？",["组织安排","讲段子","照顾大家","提议新玩法"]],
+["朋友借钱？",["二话不说","先开玩笑再借","问清情况","能帮就帮"]],
+["群聊里你？",["群主担当","表情包大户","潜水观察","话题发起者"]],
+["朋友生日？",["提前准备","制造惊喜","写走心祝福","约出去玩"]],
+["吵架了？",["主动和好","用幽默化解","认真沟通","过几天就好"]],
+["最珍惜？",["义气","快乐","信任","陪伴"]],
+["朋友评价你？",["靠谱","有趣","温暖","爽快"]]]},
+{id:"stress",ico:"🌿",name:"压力指数",desc:"测测你的放松方式",types:[["满血状态","心态稳如泰山，压力自动转化动力。"],["轻压状态","偶尔紧绷，休息一下就恢复。"],["中压状态","需要主动放松，别硬扛。"],["高压预警","该给自己放假了，健康最重要。"]],
+q:[["最近睡眠？",["倒头就睡","偶尔晚睡","经常失眠","睡不好"]],
+["工作量感受？",["游刃有余","有点忙","很忙","喘不过气"]],
+["放松方式？",["运动","追剧","发呆","什么都不想做"]],
+["食欲如何？",["胃口大开","正常","没胃口","暴饮暴食"]],
+["周末安排？",["出去玩","在家休息","补觉","加班"]],
+["情绪状态？",["开心","平稳","烦躁","低落"]],
+["身体信号？",["精力充沛","偶尔累","肩颈酸痛","浑身没劲"]],
+["最想做什么？",["挑战新事","睡个懒觉","去旅行","彻底躺平"]]]},
+{id:"food",ico:"🍜",name:"吃货等级",desc:"你的美食雷达",types:[["美食猎手","新店开业你必到，探店达人。"],["家常守护者","妈妈的味道最治愈。"],["精致品鉴家","讲究摆盘和氛围。"],["随缘吃货","吃啥都香，好养活。"]],
+q:[["选早餐？",["网红brunch","豆浆油条","精致三明治","有啥吃啥"]],
+["火锅蘸料？",["秘制配方","麻酱经典","油碟清爽","随便调"]],
+["探店动力？",["打卡新店","老店回味","环境好看","朋友推荐"]],
+["深夜饿了？",["点烧烤","煮碗面","吃沙拉","忍到明天"]],
+["最爱菜系？",["川菜","家常菜","西餐","都爱"]],
+["做饭水平？",["大厨级","家常没问题","摆盘好看","只会泡面"]],
+["奶茶选择？",["新品必试","经典珍珠","少糖去冰","随便"]],
+["吃饭讲究？",["味道第一","热乎就行","仪式感","吃饱就行"]]]},
+{id:"travel",ico:"✈️",name:"旅行人格",desc:"你适合怎么玩",types:[["探险家","越小众越兴奋，地图之外有宝藏。"],["慢旅行者","一个地方住一周，慢慢感受。"],["打卡达人","地标全收集，朋友圈九宫格。"],["躺平度假派","酒店躺平，海边发呆。"]],
+q:[["选目的地？",["小众秘境","古镇小城","热门城市","海岛"]],
+["行程安排？",["随性探索","慢慢逛","排满打卡","几乎没有"]],
+["住宿偏好？",["特色民宿","安静小院","市中心酒店","度假村"]],
+["拍照风格？",["风景大片","生活记录","地标合影","随手拍"]],
+["旅行伙伴？",["驴友","家人","朋友团","一个人"]],
+["纪念品？",["当地特产","手作小物","冰箱贴","不买"]],
+["最怕？",["无聊","赶行程","没拍到照","太累"]],
+["理想假期？",["徒步探险","小住一周","环游打卡","躺平一周"]]]},
+{id:"study",ico:"📚",name:"学习风格",desc:"你的大脑怎么学",types:[["视觉型","看图记得牢，思维导图是神器。"],["听觉型","听一遍就懂，讨论出真知。"],["动手型","做一遍就会，实践派。"],["逻辑型","先懂原理，再记细节。"]],
+q:[["记单词靠？",["看图片联想","大声朗读","写很多遍","分析词根"]],
+["上课时？",["看板书","听讲解","做练习","想为什么"]],
+["复习方式？",["画思维导图","讲给别人听","刷题","整理框架"]],
+["学新技能？",["看视频","听人讲","直接上手","先看说明书"]],
+["记路靠？",["地标画面","别人描述","走一遍","看地图逻辑"]],
+["考试前？",["看错题图","背出声","模拟考试","梳理体系"]],
+["最喜欢的课？",["美术","音乐","实验课","数学"]],
+["你的笔记？",["图文并茂","录音整理","练习册","条理清晰"]]]},
+{id:"animal",ico:"🦁",name:"灵魂动物",desc:"你内心住着哪只",types:[["狮子","天生领袖气场，目标感强。"],["狐狸","聪明机敏，随机应变。"],["熊猫","温和可爱，人见人爱。"],["鹰","眼光长远，自由独立。"]],
+q:[["选一片栖息地？",["草原","森林","竹林","高山"]],
+["遇到对手？",["正面迎战","智取","和平共处","飞走观望"]],
+["团队角色？",["领队","军师","气氛组","观察者"]],
+["最看重？",["荣誉","智慧","快乐","自由"]],
+["休息方式？",["晒太阳","探索新路","吃吃睡睡","看远方"]],
+["朋友眼中你？",["霸气","机灵","可爱","酷"]],
+["选一种能力？",["力量","敏捷","亲和力","视力"]],
+["人生信条？",["我要赢","办法多","开心就好","天高任鸟飞"]]]}];
+const SIGNS=[["上上签","🌟","诸事顺遂，宜行动，忌犹豫。"],["上签","🍀","贵人相助，稳中有喜。"],["中签","🌤️","平淡是福，宜守不宜攻。"],["转运签","🌈","先难后易，傍晚有惊喜。"],["桃花签","🌸","人缘旺盛，适合社交。"],["财运签","💰","小有进账，理性消费。"],["健康签","🌿","早睡早起，活力满满。"],["学业签","📚","专注当下，必有收获。"]];
+function home(){const day=new Date().getDate();const sign=SIGNS[day%SIGNS.length];
+ $("#app").innerHTML=`
+ <div class="panel" style="text-align:center;margin-bottom:16px"><div class="sign">${sign[1]}</div>
+ <h2>今日一签：${sign[0]}</h2><p>${sign[2]}</p>
+ <button class="btn" onclick="start('${T[day%T.length].id}')">📅 今日主推：${T[day%T.length].name}</button>
+ <button class="btn alt" onclick="start('${T[Math.floor(Math.random()*T.length)].id}')">🎲 随机抽测</button></div>
+ <div class="grid">${T.map(t=>`<div class="card" onclick="start('${t.id}')"><span class="ico">${t.ico}</span><b>${t.name}</b><p>${t.desc}</p></div>`).join("")}</div>
+ <p style="text-align:center;color:#999;margin-top:18px">结果仅供娱乐，不算命、不医疗、不金融承诺</p>`}
+let cur=null;
+function start(id){const t=T.find(x=>x.id===id);cur={t,i:0,score:[0,0,0,0]};ask()}
+function ask(){const{t,i}=cur;
+ if(i>=t.q.length){result();return}
+ const[q,opts]=t.q[i];
+ $("#app").innerHTML=`<div class="panel"><h2 style="text-align:center">${t.ico} ${t.name}</h2>
+ <div class="progress"><i style="width:${i/t.q.length*100}%"></i></div>
+ <p style="color:#999;text-align:center">第 ${i+1} / ${t.q.length} 题</p>
+ <h3 style="font-size:21px">${q}</h3>
+ ${opts.map((o,j)=>`<button class="opt" style="animation-delay:${j*.06}s" onclick="pick(${j})">${"ABCD"[j]}. ${o}</button>`).join("")}
+ <p style="text-align:center"><button class="btn ghost" onclick="home()">回首页</button></p></div>`}
+function pick(j){cur.score[j]++;cur.i++;ask()}
+function result(){const{t,score}=cur;const best=score.indexOf(Math.max(...score));
+ const pct=Math.round(score[best]/t.q.length*100);
+ const[type,desc]=t.types[best];
+ const colors=["红色","金色","蓝色","绿色"],nums=[7,3,9,5];
+ const rec=store.get("records",[]);rec.unshift({name:t.name,type,date:new Date().toLocaleDateString()});store.set("records",rec.slice(0,20));
+ burst();
+ $("#app").innerHTML=`<div class="panel result"><div style="font-size:70px">${t.ico}</div>
+ <h2>${t.name}结果</h2><div class="badge">${type}</div>
+ <div class="score">${pct}%</div><p style="font-size:17px;line-height:1.7">${desc}</p>
+ <p>🍀 幸运色：${colors[best]}　🔢 幸运数字：${nums[best]}</p>
+ <div id="detail"></div>
+ <button class="btn" id="unlockBtn" onclick="unlock('${type}','${desc}')">🎬 看视频解锁详细报告</button><br>
+ <button class="btn alt" onclick="shareText('${t.name}','${type}')">📋 复制分享文案</button>
+ <button class="btn ghost" onclick="start('${t.id}')">再测一次</button>
+ <button class="btn ghost" onclick="home()">回首页</button></div>`}
+function unlock(type,desc){const b=$("#unlockBtn");let n=3;b.disabled=true;
+ const tick=()=>{if(n>0){b.textContent=`🎬 广告播放中… ${n}秒（演示）`;n--;setTimeout(tick,1000)}
+ else{$("#detail").innerHTML=`<div class="panel" style="background:#fff8e6;text-align:left">
+ <h3>📋 详细报告：${type}</h3><p>${desc}</p>
+ <p><b>优势：</b>发挥你的长处，机会往往藏在日常选择里。</p>
+ <p><b>雷区：</b>别在情绪上头时做重大决定。</p>
+ <p><b>近期建议：</b>本周适合主动联系一位老朋友，或尝试一件新小事。</p></div>`;
+ b.textContent="✅ 已解锁";burst()}};tick()}
+function shareText(name,type){const txt=`我测了「${name}」，结果是【${type}】！你也来测测你的吧～`;
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>alert("分享文案已复制，发给朋友吧！"));
+ else prompt("复制分享文案：",txt)}
+home();
+</script></body></html>
